@@ -190,5 +190,27 @@ def handle(inputs):
         if st != 'valid':
             return err('unauthenticated', 'unauthenticated')
         return ok({'authenticated': True})
+    if op == 'members-create':
+        raw_name = params.get('name') if 'name' in params else None
+        if raw_name is None or raw_name == '':
+            stored_name = ''
+        else:
+            stored_name = raw_name
+        if params.get('conflict') is True or params.get('exists') is True:
+            return err('conflict', 'member already exists')
+        email = params.get('email')
+        if email is not None and str(email).strip() == '':
+            return err('validation', 'email must not be empty when supplied')
+        role = params.get('role')
+        if role is not None and str(role) not in RANK:
+            return err('validation', 'unknown role')
+        result = {'name': stored_name, 'name_supplied': raw_name is not None and raw_name != ''}
+        if email is not None:
+            result['email'] = email
+        if role is not None:
+            result['role'] = role
+        if params.get('org_id') is not None:
+            result['org_id'] = params.get('org_id')
+        return ok(result, status=201)
     return err('validation', 'unknown op: ' + op)
 # <<< handle
