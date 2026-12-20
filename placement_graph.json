@@ -1,0 +1,28 @@
+{
+  "fe-auth": {
+    "kind": "page",
+    "pages": [
+      "auth"
+    ]
+  },
+  "fe-dashboard": {
+    "kind": "page",
+    "pages": [
+      "home"
+    ]
+  },
+  "fe-org-admin": {
+    "kind": "page",
+    "pages": [
+      "workspace"
+    ]
+  },
+  "fe-shell": {
+    "kind": "shared",
+    "pages": [
+      "home",
+      "auth",
+      "workspace"
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "fe-auth": {
+    "capabilities": {
+      "clearStates": {
+        "comment": "clear all auth states and field errors"
+      },
+      "focusFirstError": {
+        "comment": "move focus to first invalid field"
+      },
+      "getValues": {
+        "comment": "read current form values and mode"
+      },
+      "setLoading": {
+        "comment": "toggle loading and disabled state"
+      },
+      "setMode": {
+        "comment": "switch between login and register modes"
+      },
+      "showDuplicate": {
+        "comment": "show 409 duplicate account"
+      },
+      "showEmpty": {
+        "comment": "show empty no-account state"
+      },
+      "showError": {
+        "comment": "show generic error"
+      },
+      "showExpiredSession": {
+        "comment": "show expired-session notice"
+      },
+      "showInvalidCredentials": {
+        "comment": "show 401 invalid credentials"
+      },
+      "showValidationError": {
+        "comment": "show field validation error and focus it"
+      }
+    },
+    "signals": {
+      "AUTH_FAILED": {
+        "comment": "auth failed",
+        "payload": {
+          "code": "string",
+          "message": "string"
+        }
+      },
+      "AUTH_SUCCEEDED": {
+        "comment": "auth succeeded on real backend success",
+        "payload": {
+          "userId": "string"
+        }
+      },
+      "AUTH_VALIDATION_FAILED": {
+        "comment": "client validation failed",
+        "payload": {
+          "fields": "object",
+          "mode": "string"
+        }
+      },
+      "LOGIN_SUBMIT": {
+        "comment": "login submit",
+        "payload": {
+          "email": "string",
+          "password": "string"
+        }
+      },
+      "NAVIGATE_HOME": {
+        "comment": "navigate home on success",
+        "payload": {
+          "to": "string"
+        }
+      },
+      "REGISTER_SUBMIT": {
+        "comment": "register submit",
+        "payload": {
+          "email": "string",
+          "name": "string",
+          "password": "string"
+        }
+      }
+    }
+  },
+  "fe-dashboard": {
+    "capabilities": {
+      "setCurrentUser": {
+        "comment": "Set current user and organization header; missing values render Unknown"
+      },
+      "setEvaluation": {
+        "comment": "Set evaluation banner active/expired/unknown; never fabricates daysRemaining"
+      },
+      "setHealth": {
+        "comment": "Set health and database status; missing values render Unknown"
+      },
+      "setOrgs": {
+        "comment": "Set organizations list with memberCount; missing memberCount renders Unknown"
+      },
+      "setPartialData": {
+        "comment": "Show or hide partial-data banner"
+      },
+      "setViewState": {
+        "comment": "Set dashboard view state: loading, empty, error, permission, expired-session, partial-data, or ready"
+      }
+    },
+    "signals": {
+      "EVAL_ACTIVE": {
+        "comment": "evaluation active from real evaluation field",
+        "payload": {}
+      },
+      "EVAL_EXPIRED": {
+        "comment": "evaluation expired from real evaluation field",
+        "payload": {}
+      },
+      "EVAL_UNKNOWN": {
+        "comment": "evaluation missing null unknown never fabricated",
+        "payload": {}
+      },
+      "LOGOUT_REQUESTED": {
+        "comment": "logout requested",
+        "payload": {}
+      },
+      "ORG_SWITCH_REQUESTED": {
+        "comment": "org switch requested with orgId",
+        "payload": {
+          "orgId": "string"
+        }
+      },
+      "SESSION_EXPIRED": {
+        "comment": "session expired on 401",
+        "payload": {}
+      }
+    }
+  },
+  "fe-org-admin": {
+    "capabilities": {
+      "setRoleGate": {
+        "comment": "update role gating placeholder for current role"
+      },
+      "setViewState": {
+        "comment": "show loading/empty/error/permission/expired-session/partial-data state"
+      }
+    },
+    "signals": {
+      "AUDIT_SLICE_LOAD": {
+        "comment": "request readonly audit slice load",
+        "payload": {
+          "orgId": "string"
+        }
+      },
+      "CONFIG_PATCH": {
+        "comment": "patch config prefixed keys only JSON string",
+        "payload": {
+          "keys": "string",
+          "orgId": "string"
+        }
+      },
+      "CONFIG_SLICE_LOAD": {
+        "comment": "request config slice load",
+        "payload": {
+          "orgId": "string"
+        }
+      },
+      "MEMBERS_INVITE": {
+        "comment": "invite member with allowlisted role",
+        "payload": {
+          "email": "string",
+          "orgId": "string",
+          "role": "string"
+        }
+      },
+      "MEMBERS_REMOVE": {
+        "comment": "remove member",
+        "payload": {
+          "memberId": "string",
+          "orgId": "string"
+        }
+      },
+      "MEMBERS_SLICE_LOAD": {
+        "comment": "request members slice load",
+        "payload": {
+          "orgId": "string"
+        }
+      },
+      "MEMBERS_UPDATE_ROLE": {
+        "comment": "update member role",
+        "payload": {
+          "memberId": "string",
+          "orgId": "string",
+          "role": "string"
+        }
+      },
+      "ORG_SLICE_LOAD": {
+        "comment": "request org slice load",
+        "payload": {
+          "orgId": "string"
+        }
+      },
+      "SLICE_FAILED": {
+        "comment": "slice failure with slice and status",
+        "payload": {
+          "slice": "string",
+          "status": "string"
+        }
+      },
+      "SLICE_READY": {
+        "comment": "slice ready for reconciler",
+        "payload": {
+          "slice": "string",
+          "status": "string"
+        }
+      }
+    }
+  },
+  "fe-shell": {
+    "capabilities": {},
+    "signals": {
+      "EVAL_ACTIVE": {
+        "comment": "evaluation active with real days remaining",
+        "payload": {
+          "daysRemaining": "number",
+          "source": "string"
+        }
+      },
+      "EVAL_EXPIRED": {
+        "comment": "evaluation expired from real flag",
+        "payload": {
+          "source": "string"
+        }
+      },
+      "EVAL_UNKNOWN": {
+        "comment": "evaluation period unknown from real data",
+        "payload": {
+          "source": "string"
+        }
+      },
+      "LOGOUT_REQUESTED": {
+        "comment": "logout requested",
+        "payload": {
+          "reason": "string"
+        }
+      },
+      "ORG_SWITCH_REQUESTED": {
+        "comment": "org switch requested",
+        "payload": {
+          "orgId": "string"
+        }
+      },
+      "SESSION_EXPIRED": {
+        "comment": "expired-session-401 flow",
+        "payload": {
+          "reason": "string"
+        }
+      },
+      "SHELL_READY": {
+        "comment": "shell ready with active route",
+        "payload": {
+          "activeRoute": "string"
+        }
+      }
+    }
+  }
+}
