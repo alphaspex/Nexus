@@ -19,7 +19,7 @@ def handle(inputs):
     now_iso = inputs.get('now_iso')
     ROLES = ['Viewer', 'Responder', 'Engineer', 'Administrator', 'Owner']
     RANK = {r: i for i, r in enumerate(ROLES)}
-    ALLOWED_PREFIXES = ('slo.', 'thresholds.', 'plan.', 'ui.')
+    ALLOWED_PREFIXES = ('srv_', 'core_', 'slo.', 'thresholds.', 'plan.', 'ui.')
     SECRET_KEYS = ('password', 'secret', 'token', 'session', 'session_secret', 'database_url')
     STATUS_MAP = {'unauthenticated': 401, 'forbidden': 403, 'not_found': 404, 'validation': 422, 'conflict': 409, 'last_owner': 409, 'last_owner_remove': 422, 'db_unavailable': 503, 'internal': 503}
     def err(code, message):
