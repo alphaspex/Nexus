@@ -1,18 +1,18 @@
 {
   "fe-auth": {
-    "kind": "page",
+    "kind": "shared",
     "pages": [
       "auth"
     ]
   },
   "fe-dashboard": {
-    "kind": "page",
+    "kind": "shared",
     "pages": [
       "home"
     ]
   },
   "fe-org-admin": {
-    "kind": "page",
+    "kind": "shared",
     "pages": [
       "workspace"
     ]

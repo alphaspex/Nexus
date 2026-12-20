@@ -1,8 +1,8 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
+function draw(ctx) {
   const root = ctx.html('div', 'fe-org-admin-root', {}, '');
-  const styles = ctx.html('style', 'fe-org-admin-styles', {}, '.fe-org-admin{font-family:system-ui,sans-serif;color:#17202a;background:#fff;border:1px solid #d5dbe3;border-radius:12px;padding:20px;max-width:980px}.fe-org-admin h1{font-size:22px;margin:0 0 4px}.fe-org-admin h2{font-size:16px;margin:20px 0 8px}.fe-org-admin .muted{color:#667085;font-size:13px}.fe-org-admin table{width:100%;border-collapse:collapse;font-size:14px}.fe-org-admin th,.fe-org-admin td{border-bottom:1px solid #eaecf0;padding:8px;text-align:left}.fe-org-admin .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef2f7;font-size:12px;margin-right:4px}.fe-org-admin input,.fe-org-admin select,.fe-org-admin textarea{padding:8px;border:1px solid #d0d5dd;border-radius:8px;font:inherit}.fe-org-admin button{padding:8px 14px;border-radius:8px;border:1px solid #d0d5dd;background:#175cd3;color:#fff}.fe-org-admin .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fe-org-admin .state{border:1px dashed #98a2b3;border-radius:10px;padding:16px;margin:12px 0;background:#f9fafb}.fe-org-admin ul{margin:0;padding-left:18px;font-size:13px}');
+  const styles = ctx.html('style', 'fe-org-admin-styles', {}, '.fe-org-admin{font-family:system-ui,sans-serif;color:#17202a;background:#fff;border:1px solid #d5dbe3;border-radius:12px;padding:20px;max-width:980px}.fe-org-admin h1{font-size:22px;margin:0 0 4px}.fe-org-admin h2{font-size:16px;margin:20px 0 8px}.fe-org-admin .muted{color:#667085;font-size:13px}.fe-org-admin table{width:100%;border-collapse:collapse;font-size:14px}.fe-org-admin th,.fe-org-admin td{border-bottom:1px solid #eaecf0;padding:8px;text-align:left}.fe-org-admin .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef2f7;font-size:12px;margin-right:4px}.fe-org-admin input,.fe-org-admin select,.fe-org-admin textarea{padding:8px;border:1px solid #d0d5dd;border-radius:8px;font:inherit}.fe-org-admin button{padding:8px 14px;border-radius:8px;border:1px solid #d0d5dd;background:#175cd3;color:#fff}.fe-org-admin .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fe-org-admin .state{border:1px dashed #98a2b3;border-radius:10px;padding:16px;margin:12px 0;background:#f9fafb;display:none}.fe-org-admin ul{margin:0;padding-left:18px;font-size:13px}');
   root.appendChild(styles);
   const wrap = ctx.html('div', 'fe-org-admin-wrap', {'class': 'fe-org-admin'}, '');
   root.appendChild(wrap);
@@ -25,9 +25,9 @@ function draw(ctx) { return (
   wrap.appendChild(audit);
   const stateEls = {};
   const stateText = {'loading': 'Loading organization…', 'empty': 'No members yet. Invite your first member.', 'error': 'Could not load organization data. Please retry.', 'permission': 'Permission required: Owner or Administrator access needed.', 'expired-session': 'Session expired. Please sign in again.', 'partial-data': 'Partial data: some sections could not be loaded.'};
-  Object.keys(stateText).forEach(function(s) { const el = ctx.html('div', 'state-' + s, {'class': 'state'}, stateText[s]); el.style.display = 'none'; wrap.appendChild(el); stateEls[s] = el; });
+  Object.keys(stateText).forEach(function(s) { const el = ctx.html('div', 'state-' + s, {'class': 'state'}, stateText[s]); wrap.appendChild(el); stateEls[s] = el; });
   ctx.expose('setViewState', function(state) { Object.keys(stateEls).forEach(function(k) { stateEls[k].style.display = (k === state) ? 'block' : 'none'; }); }, 'show loading/empty/error/permission/expired-session/partial-data state');
-  ctx.expose('setRoleGate', function(role) { gateNote.textContent = 'Role gating placeholder for ' + role + ': controls shown only for permitted roles (Owner/Administrator/Engineer/Responder/Viewer).'; }, 'update role gating placeholder for current role');
+  ctx.expose('setRoleGate', function(role) { gateNote.textContent = 'Role gating placeholder for ' + (role || 'unknown') + ': controls shown only for permitted roles (Owner/Administrator/Engineer/Responder/Viewer).'; }, 'update role gating placeholder for current role');
   ctx.render('app-root');
 }
 )(ctx); }

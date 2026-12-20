@@ -249,6 +249,15 @@
           "reason": "string"
         }
       },
+      "SHELL_INITIALIZED": {
+        "comment": "shell initialized with route id params session and timestamp",
+        "payload": {
+          "now_iso": "string",
+          "params": "object",
+          "routeId": "string",
+          "session": "string"
+        }
+      },
       "SHELL_READY": {
         "comment": "shell ready with active route",
         "payload": {
